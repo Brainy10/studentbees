@@ -9,6 +9,7 @@ import Home from "@/pages/Home";
 import ForSeniors from "@/pages/ForSeniors";
 import ForFamilies from "@/pages/ForFamilies";
 import Admin from "@/pages/Admin";
+import PaymentSuccess from "@/pages/PaymentSuccess";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -50,6 +51,7 @@ function App() {
                 <Route path="/" component={Home} />
                 <Route path="/for-seniors" component={ForSeniors} />
                 <Route path="/for-families" component={ForFamilies} />
+                <Route path="/payment-success" component={PaymentSuccess} />
                 <Route component={NotFound} />
               </Switch>
             </Layout>

@@ -4,6 +4,7 @@ import { storage } from "./storage";
 import { insertHelpRequestSchema, insertStudentApplicationSchema } from "@shared/schema";
 import { z } from "zod";
 import session from "express-session";
+import { getUncachableStripeClient, getStripePublishableKey } from "./stripeClient";
 
 declare module "express-session" {
   interface SessionData {
@@ -77,13 +78,90 @@ export async function registerRoutes(
         customerName,
         customerEmail,
         amountCents,
-        status: "recorded",
+        status: "pending",
       });
 
-      res.json({ success: true, payment });
-    } catch (error) {
-      res.status(500).json({ message: "Internal server error" });
+      const stripe = await getUncachableStripeClient();
+
+      const baseUrl = `${req.protocol}://${req.get("host")}`;
+
+      const checkoutSession = await stripe.checkout.sessions.create({
+        payment_method_types: ["card"],
+        customer_email: customerEmail,
+        line_items: [
+          {
+            price_data: {
+              currency: "usd",
+              product_data: {
+                name: "Student Bees Service",
+                description: `Service payment for ${customerName}`,
+              },
+              unit_amount: amountCents,
+            },
+            quantity: 1,
+          },
+        ],
+        mode: "payment",
+        success_url: `${baseUrl}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${baseUrl}/#contact`,
+        metadata: {
+          paymentId: payment.id.toString(),
+        },
+      });
+
+      await storage.updatePaymentStatus(
+        payment.id,
+        "checkout_created",
+        checkoutSession.payment_intent as string
+      );
+
+      res.json({ url: checkoutSession.url });
+    } catch (error: any) {
+      console.error("Payment error:", error);
+      res.status(500).json({ message: error.message || "Payment processing error" });
     }
+  });
+
+  app.get("/api/payments/verify", async (req, res) => {
+    try {
+      const sessionId = req.query.session_id as string;
+      if (!sessionId) {
+        return res.status(400).json({ message: "Missing session_id" });
+      }
+
+      const stripe = await getUncachableStripeClient();
+      const session = await stripe.checkout.sessions.retrieve(sessionId);
+
+      if (session.payment_status === "paid" && session.metadata?.paymentId) {
+        const paymentId = parseInt(session.metadata.paymentId, 10);
+        await storage.updatePaymentStatus(
+          paymentId,
+          "paid",
+          session.payment_intent as string
+        );
+      }
+
+      res.json({
+        status: session.payment_status,
+        customerEmail: session.customer_email,
+      });
+    } catch (error: any) {
+      console.error("Payment verification error:", error);
+      res.status(500).json({ message: "Could not verify payment" });
+    }
+  });
+
+  app.get("/api/stripe/publishable-key", async (_req, res) => {
+    try {
+      const key = await getStripePublishableKey();
+      res.json({ publishableKey: key });
+    } catch (error) {
+      res.status(500).json({ message: "Could not retrieve Stripe key" });
+    }
+  });
+
+  app.get("/api/admin/me", requireAdmin, (_req, res) => {
+    res.json({ authenticated: true });
   });
 
   app.post("/api/admin/login", async (req, res) => {
