@@ -20,6 +20,10 @@ const generalFAQs: FAQItem[] = [
     answer: "Pricing depends on the type and duration of the task. After you submit a help request, we'll provide a clear quote before any work begins. No hidden fees.",
   },
   {
+    question: "What is a Task Bundle?",
+    answer: "A Task Bundle lets you combine multiple services into a single visit — for example, yardwork plus light housekeeping. Bundles are priced lower than booking each service separately, so you save money while getting more done in one visit.",
+  },
+  {
     question: "Are the students background-checked?",
     answer: "Every Student Bee goes through an interview, identity verification, and reference review. Formal background checks are available upon request for an additional fee.",
   },

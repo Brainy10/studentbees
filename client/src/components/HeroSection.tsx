@@ -42,6 +42,9 @@ export default function HeroSection({
           <p className="mt-7 text-lg sm:text-xl md:text-2xl text-muted-foreground leading-relaxed max-w-2xl" data-testid="text-subheadline">
             {subheadline}
           </p>
+          <p className="mt-3 text-sm sm:text-base font-medium text-primary" data-testid="text-hero-bundle">
+            Bundle multiple tasks and save with our discounted bundle pricing.
+          </p>
 
           <div className="mt-10 flex flex-col sm:flex-row gap-4">
             <Button

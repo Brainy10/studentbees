@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/card";
-import { Leaf, SprayCanIcon, Smartphone, ShoppingCart, Package, HeartHandshake } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Leaf, SprayCanIcon, Smartphone, ShoppingCart, Package, HeartHandshake, Sparkles } from "lucide-react";
 
 const services = [
   {
@@ -59,8 +60,11 @@ export default function ServicesSection() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.map((service) => (
             <Card key={service.title} className="p-6 hover-elevate transition-all" data-testid={`card-service-${service.title.toLowerCase().replace(/\s+/g, "-")}`}>
-              <div className={`w-12 h-12 rounded-md flex items-center justify-center mb-4 ${service.accent}`}>
-                <service.icon className="w-6 h-6" />
+              <div className="flex items-start justify-between gap-2 mb-4">
+                <div className={`w-12 h-12 rounded-md flex items-center justify-center ${service.accent}`}>
+                  <service.icon className="w-6 h-6" />
+                </div>
+                <Badge variant="outline" className="text-[10px] shrink-0 border-primary/30 text-primary">Bundle & Save</Badge>
               </div>
               <h3 className="text-lg font-semibold text-foreground mb-2">{service.title}</h3>
               <p className="text-muted-foreground leading-relaxed">{service.description}</p>
@@ -68,7 +72,14 @@ export default function ServicesSection() {
           ))}
         </div>
 
-        <p className="mt-12 text-center text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed" data-testid="text-disclaimer">
+        <div className="mt-10 flex items-center justify-center gap-3 p-4 rounded-md bg-primary/5 border border-primary/20 max-w-xl mx-auto" data-testid="bundle-banner">
+          <Sparkles className="w-5 h-5 text-primary shrink-0" />
+          <p className="text-sm text-foreground">
+            <span className="font-semibold">Task Bundle Discount:</span> Combine multiple services into one visit and pay less than booking each separately.
+          </p>
+        </div>
+
+        <p className="mt-8 text-center text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed" data-testid="text-disclaimer">
           No medical care. No heavy construction. Student Bees provide non-professional assistance only.
         </p>
       </div>

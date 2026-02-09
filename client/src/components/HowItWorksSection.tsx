@@ -5,7 +5,7 @@ const steps = [
   {
     icon: MessageSquare,
     title: "Tell Us What You Need",
-    description: "Fill out a quick form or call us. Describe the task, your preferred timing, and any special requirements.",
+    description: "Fill out a quick form or call us. Select one task or bundle multiple tasks together for discounted pricing.",
     step: "1",
   },
   {
