@@ -34,6 +34,7 @@ const serviceRequestFormSchema = z.object({
   email: z.string().email("Please enter a valid email").or(z.literal("")),
   city: z.string().min(2, "Please enter your city or neighborhood"),
   taskCategories: z.array(z.string()).min(1, "Please select at least one task"),
+  otherTaskDetails: z.string().optional(),
   details: z.string().optional(),
   preferredTimes: z.string().optional(),
   urgency: z.string().min(1, "Please select urgency"),
@@ -64,6 +65,7 @@ export default function RequestHelpForm() {
       email: "",
       city: "",
       taskCategories: [],
+      otherTaskDetails: "",
       details: "",
       preferredTimes: "",
       urgency: "",
@@ -75,7 +77,14 @@ export default function RequestHelpForm() {
 
   const mutation = useMutation({
     mutationFn: async (data: ServiceRequestFormValues) => {
-      const res = await apiRequest("POST", "/api/help-requests", data);
+      const payload = { ...data };
+      if (payload.otherTaskDetails && payload.taskCategories.includes("Other")) {
+        payload.details = payload.details
+          ? `Other tasks: ${payload.otherTaskDetails}\n\n${payload.details}`
+          : `Other tasks: ${payload.otherTaskDetails}`;
+      }
+      delete (payload as any).otherTaskDetails;
+      const res = await apiRequest("POST", "/api/help-requests", payload);
       return res.json();
     },
     onSuccess: () => {
@@ -257,19 +266,38 @@ export default function RequestHelpForm() {
                 </div>
                 <FormMessage />
 
+                {selectedTasks.includes("Other") && (
+                  <FormField
+                    control={form.control}
+                    name="otherTaskDetails"
+                    render={({ field }) => (
+                      <FormItem className="mt-3">
+                        <FormControl>
+                          <Input
+                            placeholder="Please describe the other tasks you need..."
+                            {...field}
+                            data-testid="input-other-task-details"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                )}
+
                 {isBundle && (
                   <div className="mt-3 flex items-start gap-2 p-3 rounded-md bg-primary/5 border border-primary/20" data-testid="bundle-encouragement">
                     <Sparkles className="w-4 h-4 text-primary shrink-0 mt-0.5" />
                     <p className="text-sm text-foreground">
-                      <span className="font-semibold">Task Bundle selected!</span>{" "}
-                      Bundling multiple tasks into one visit saves time and gets more done. We'll coordinate everything with your Student Bee.
+                      <span className="font-semibold">Task Bundle discount!</span>{" "}
+                      Bundling {selectedTasks.length} tasks into one visit qualifies you for our bundle pricing — cheaper than booking each service separately. We'll coordinate everything with your Student Bee.
                     </p>
                   </div>
                 )}
 
                 {!isBundle && selectedTasks.length === 1 && (
                   <p className="mt-2 text-xs text-muted-foreground" data-testid="bundle-hint">
-                    Select additional tasks to create a Task Bundle and get more done in one visit.
+                    Select additional tasks to create a Task Bundle — save money with our discounted bundle pricing.
                   </p>
                 )}
               </FormItem>
