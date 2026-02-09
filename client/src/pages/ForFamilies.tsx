@@ -12,8 +12,8 @@ export default function ForFamilies() {
     <div data-testid="page-for-families">
       <HeroSection
         audience="families"
-        headline="Peace of Mind for Your Parents"
-        subheadline="Arrange reliable student help for your mom or dad — even from miles away. We handle the details so you don't have to worry."
+        headline="Because You Can't Always Be There"
+        subheadline="Arrange reliable, vetted student help for Mom or Dad from anywhere. We handle the details, you keep the peace of mind."
       />
       <HowItWorksSection />
       <ServicesSection />

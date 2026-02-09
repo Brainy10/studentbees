@@ -93,14 +93,17 @@ export default function FAQSection({ audience = "general" }: FAQSectionProps) {
   const faqs = audience === "seniors" ? seniorFAQs : audience === "families" ? familyFAQs : generalFAQs;
 
   return (
-    <section id="faq" className="py-20 md:py-28" data-testid="section-faq">
+    <section id="faq" className="py-24 md:py-32" data-testid="section-faq">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground" data-testid="text-faq-title">
-            Frequently Asked Questions
+          <span className="text-xs font-semibold tracking-widest uppercase text-primary" data-testid="label-faq">
+            FAQ
+          </span>
+          <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-bold text-foreground" data-testid="text-faq-title">
+            Common Questions
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Have questions? We've got answers.
+          <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
+            Everything you need to know before booking.
           </p>
         </div>
 

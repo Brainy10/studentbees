@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Hexagon, ArrowRight } from "lucide-react";
+import { ArrowRight, Hexagon } from "lucide-react";
 
 interface HeroSectionProps {
   headline?: string;
@@ -8,8 +8,8 @@ interface HeroSectionProps {
 }
 
 export default function HeroSection({
-  headline = "Student Help for Senior Needs",
-  subheadline = "Reliable student help for household and outdoor tasks \u2014 for seniors and busy families.",
+  headline = "A Helping Hand from the Student Next Door",
+  subheadline = "Vetted college students helping seniors and families with yardwork, errands, tech, and more \u2014 right here in Santa Barbara.",
   audience = "general",
 }: HeroSectionProps) {
   const scrollTo = (id: string) => {
@@ -19,31 +19,27 @@ export default function HeroSection({
 
   return (
     <section className="relative overflow-hidden" data-testid="section-hero">
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-background to-accent/20" />
-      <div className="absolute top-20 right-10 opacity-[0.06]">
-        <Hexagon className="w-64 h-64 md:w-96 md:h-96" />
-      </div>
-      <div className="absolute bottom-10 left-5 opacity-[0.04]">
-        <Hexagon className="w-48 h-48 md:w-72 md:h-72" />
+      <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-background to-accent/15" />
+      <div className="absolute inset-0 opacity-[0.03]" style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L50 17.5 L50 42.5 L30 55 L10 42.5 L10 17.5 Z' fill='none' stroke='%23000' stroke-width='1'/%3E%3C/svg%3E")`,
+        backgroundSize: "60px 60px",
+      }} />
+      <div className="absolute top-16 right-8 opacity-[0.04]">
+        <Hexagon className="w-48 h-48 md:w-80 md:h-80" />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-32 lg:py-40">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-36 lg:py-44">
         <div className="max-w-3xl">
-          {audience === "seniors" && (
-            <span className="inline-block mb-4 text-sm font-medium text-primary bg-primary/10 px-4 py-1.5 rounded-full" data-testid="badge-audience">
-              For Seniors
-            </span>
-          )}
-          {audience === "families" && (
-            <span className="inline-block mb-4 text-sm font-medium text-primary bg-primary/10 px-4 py-1.5 rounded-full" data-testid="badge-audience">
-              For Families
+          {audience !== "general" && (
+            <span className="inline-block mb-5 text-xs font-semibold tracking-widest uppercase text-primary bg-primary/10 px-4 py-2 rounded-full" data-testid="badge-audience">
+              {audience === "seniors" ? "For Seniors" : "For Families"}
             </span>
           )}
 
-          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight tracking-tight" data-testid="text-headline">
+          <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-foreground leading-[1.1] tracking-tight" data-testid="text-headline">
             {headline}
           </h1>
-          <p className="mt-6 text-lg sm:text-xl md:text-2xl text-muted-foreground leading-relaxed max-w-2xl" data-testid="text-subheadline">
+          <p className="mt-7 text-lg sm:text-xl md:text-2xl text-muted-foreground leading-relaxed max-w-2xl" data-testid="text-subheadline">
             {subheadline}
           </p>
 
@@ -51,7 +47,6 @@ export default function HeroSection({
             <Button
               size="lg"
               onClick={() => scrollTo("contact")}
-              className="text-base px-8"
               data-testid="button-hero-request-help"
             >
               Request Help
@@ -61,21 +56,24 @@ export default function HeroSection({
               size="lg"
               variant="outline"
               onClick={() => scrollTo("become-a-bee")}
-              className="text-base px-8"
               data-testid="button-hero-become-bee"
             >
               Become a Student Bee
             </Button>
           </div>
 
-          <div className="mt-12 flex items-center gap-6 text-sm text-muted-foreground">
-            <div className="flex items-center gap-2">
+          <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-muted-foreground" data-testid="hero-social-proof">
+            <div className="flex items-center gap-2.5" data-testid="proof-serving-area">
               <div className="h-2 w-2 rounded-full bg-green-500" />
-              <span>Serving Santa Barbara</span>
+              <span>Serving Santa Barbara County</span>
             </div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5" data-testid="proof-vetted">
               <div className="h-2 w-2 rounded-full bg-primary" />
-              <span>Vetted student helpers</span>
+              <span>Every student vetted & trained</span>
+            </div>
+            <div className="flex items-center gap-2.5" data-testid="proof-satisfaction">
+              <div className="h-2 w-2 rounded-full bg-primary/60" />
+              <span>Satisfaction guaranteed</span>
             </div>
           </div>
         </div>

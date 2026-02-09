@@ -25,29 +25,32 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   return (
-    <section className="py-20 md:py-28 bg-muted/40" data-testid="section-testimonials">
+    <section className="py-24 md:py-32 bg-accent/40" data-testid="section-testimonials">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground" data-testid="text-testimonials-title">
-            What People Are Saying
+          <span className="text-xs font-semibold tracking-widest uppercase text-primary" data-testid="label-testimonials">
+            Testimonials
+          </span>
+          <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-bold text-foreground" data-testid="text-testimonials-title">
+            Trusted by Families Like Yours
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Real stories from the people we serve.
+          <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
+            Don't take our word for it.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {testimonials.map((t) => (
-            <Card key={t.name} className="p-8" data-testid={`card-testimonial-${t.initials}`}>
-              <div className="flex gap-1 mb-4">
+            <Card key={t.name} className="p-8 flex flex-col" data-testid={`card-testimonial-${t.initials}`}>
+              <div className="flex gap-0.5 mb-5">
                 {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="w-4 h-4 fill-primary text-primary" />
+                  <Star key={i} className="w-4 h-4 fill-primary/70 text-primary/70" />
                 ))}
               </div>
-              <blockquote className="text-foreground leading-relaxed mb-6">
-                "{t.quote}"
+              <blockquote className="font-serif italic text-foreground leading-loose mb-8 flex-1">
+                &ldquo;{t.quote}&rdquo;
               </blockquote>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 pt-4 border-t border-border/50">
                 <Avatar>
                   <AvatarFallback className="bg-primary/10 text-primary font-semibold text-sm">
                     {t.initials}
