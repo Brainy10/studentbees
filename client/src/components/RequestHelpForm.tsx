@@ -29,6 +29,7 @@ import { useState } from "react";
 
 const serviceRequestFormSchema = z.object({
   whoIsBooking: z.string().min(1, "Please select who is booking"),
+  whoIsBookingOther: z.string().optional(),
   name: z.string().min(2, "Name must be at least 2 characters"),
   phone: z.string().min(7, "Please enter a valid phone number"),
   email: z.string().email("Please enter a valid email").or(z.literal("")),
@@ -60,6 +61,7 @@ export default function RequestHelpForm() {
     resolver: zodResolver(serviceRequestFormSchema),
     defaultValues: {
       whoIsBooking: "",
+      whoIsBookingOther: "",
       name: "",
       phone: "",
       email: "",
@@ -72,12 +74,17 @@ export default function RequestHelpForm() {
     },
   });
 
+  const whoIsBooking = form.watch("whoIsBooking");
   const selectedTasks = form.watch("taskCategories");
   const isBundle = selectedTasks.length >= 2;
 
   const mutation = useMutation({
     mutationFn: async (data: ServiceRequestFormValues) => {
       const payload = { ...data };
+      if (payload.whoIsBooking === "other" && payload.whoIsBookingOther) {
+        payload.whoIsBooking = `other: ${payload.whoIsBookingOther}`;
+      }
+      delete (payload as any).whoIsBookingOther;
       if (payload.otherTaskDetails && payload.taskCategories.includes("Other")) {
         payload.details = payload.details
           ? `Other tasks: ${payload.otherTaskDetails}\n\n${payload.details}`
@@ -152,9 +159,29 @@ export default function RequestHelpForm() {
                   <SelectContent>
                     <SelectItem value="senior">I'm a senior requesting for myself</SelectItem>
                     <SelectItem value="family">I'm booking for my parent/relative</SelectItem>
+                    <SelectItem value="other">Other</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
+
+                {whoIsBooking === "other" && (
+                  <FormField
+                    control={form.control}
+                    name="whoIsBookingOther"
+                    render={({ field }) => (
+                      <FormItem className="mt-3">
+                        <FormControl>
+                          <Input
+                            placeholder="Please describe who you are..."
+                            {...field}
+                            data-testid="input-who-is-booking-other"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                )}
               </FormItem>
             )}
           />
