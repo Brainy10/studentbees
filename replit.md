@@ -4,7 +4,7 @@
 Mobile-first landing website connecting seniors and families with vetted college students for everyday tasks (yardwork, housekeeping, tech help, errands, etc.).
 
 ## Current State
-Fully functional landing site with lead capture, Stripe payments, and admin dashboard.
+Fully functional landing site with lead capture, Stripe payments, admin dashboard, and multi-task bundle selection.
 
 ## Project Architecture
 - **Frontend**: React + Vite + TailwindCSS + shadcn/ui
@@ -20,7 +20,7 @@ Fully functional landing site with lead capture, Stripe payments, and admin dash
 - `/admin` - Password-protected admin dashboard
 
 ### Key Files
-- `shared/schema.ts` - Database schema (help_requests, student_applications, payments)
+- `shared/schema.ts` - Database schema (help_requests with taskCategories array, student_applications, payments)
 - `server/routes.ts` - API routes with session auth for admin
 - `server/storage.ts` - Storage interface and database implementation
 - `server/stripeClient.ts` - Stripe client utilities
@@ -38,3 +38,6 @@ Fully functional landing site with lead capture, Stripe payments, and admin dash
 - Admin page must be password-protected with server-side session verification
 - Payment section uses Stripe Checkout Sessions (post-consultation model)
 - Three dedicated audience routes reusing components with different copy
+- No "help" language in user-facing CTAs, buttons, tabs, headings (brand tagline, service names, testimonials, FAQ answers are exceptions)
+- Task bundles encouraged: multi-task selection with bundle messaging in request form
+- SEO structured data (JSON-LD LocalBusiness) and meta tags included

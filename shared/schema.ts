@@ -10,7 +10,7 @@ export const helpRequests = pgTable("help_requests", {
   phone: text("phone").notNull(),
   email: text("email"),
   city: text("city").notNull(),
-  taskCategory: text("task_category").notNull(),
+  taskCategories: text("task_categories").array().notNull(),
   details: text("details"),
   preferredTimes: text("preferred_times"),
   urgency: text("urgency").notNull(),

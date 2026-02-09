@@ -8,7 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { CheckCircle, Loader2 } from "lucide-react";
+import { CheckCircle, Loader2, Sparkles } from "lucide-react";
 import {
   Form,
   FormControl,
@@ -24,53 +24,57 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
 import { useState } from "react";
 
-const helpRequestFormSchema = z.object({
+const serviceRequestFormSchema = z.object({
   whoIsBooking: z.string().min(1, "Please select who is booking"),
   name: z.string().min(2, "Name must be at least 2 characters"),
   phone: z.string().min(7, "Please enter a valid phone number"),
   email: z.string().email("Please enter a valid email").or(z.literal("")),
   city: z.string().min(2, "Please enter your city or neighborhood"),
-  taskCategory: z.string().min(1, "Please select a task category"),
+  taskCategories: z.array(z.string()).min(1, "Please select at least one task"),
   details: z.string().optional(),
   preferredTimes: z.string().optional(),
   urgency: z.string().min(1, "Please select urgency"),
 });
 
-type HelpRequestFormValues = z.infer<typeof helpRequestFormSchema>;
+type ServiceRequestFormValues = z.infer<typeof serviceRequestFormSchema>;
 
-const taskCategories = [
-  "Yardwork",
-  "Light Housekeeping",
-  "Tech Help",
-  "Errands",
-  "Moving",
-  "Friendly Visits",
-  "Other",
+const taskOptions = [
+  { id: "yardwork", label: "Yardwork" },
+  { id: "light-housekeeping", label: "Light Housekeeping" },
+  { id: "tech-help", label: "Tech Help" },
+  { id: "errands", label: "Errands" },
+  { id: "moving", label: "Moving" },
+  { id: "friendly-visits", label: "Friendly Visits" },
+  { id: "other", label: "Other" },
 ];
 
 export default function RequestHelpForm() {
   const { toast } = useToast();
   const [submitted, setSubmitted] = useState(false);
 
-  const form = useForm<HelpRequestFormValues>({
-    resolver: zodResolver(helpRequestFormSchema),
+  const form = useForm<ServiceRequestFormValues>({
+    resolver: zodResolver(serviceRequestFormSchema),
     defaultValues: {
       whoIsBooking: "",
       name: "",
       phone: "",
       email: "",
       city: "",
-      taskCategory: "",
+      taskCategories: [],
       details: "",
       preferredTimes: "",
       urgency: "",
     },
   });
 
+  const selectedTasks = form.watch("taskCategories");
+  const isBundle = selectedTasks.length >= 2;
+
   const mutation = useMutation({
-    mutationFn: async (data: HelpRequestFormValues) => {
+    mutationFn: async (data: ServiceRequestFormValues) => {
       const res = await apiRequest("POST", "/api/help-requests", data);
       return res.json();
     },
@@ -206,30 +210,73 @@ export default function RequestHelpForm() {
             />
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <FormField
-              control={form.control}
-              name="taskCategory"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Task Category</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
-                    <FormControl>
-                      <SelectTrigger data-testid="select-task-category">
-                        <SelectValue placeholder="Select a task..." />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {taskCategories.map((cat) => (
-                        <SelectItem key={cat} value={cat}>{cat}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+          <FormField
+            control={form.control}
+            name="taskCategories"
+            render={() => (
+              <FormItem>
+                <FormLabel>What do you need? <span className="text-muted-foreground font-normal">(select all that apply)</span></FormLabel>
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-2">
+                  {taskOptions.map((task) => (
+                    <FormField
+                      key={task.id}
+                      control={form.control}
+                      name="taskCategories"
+                      render={({ field }) => {
+                        const isChecked = field.value?.includes(task.label);
+                        return (
+                          <FormItem>
+                            <label
+                              className={`flex items-center gap-3 p-3 rounded-md border cursor-pointer transition-colors ${
+                                isChecked
+                                  ? "border-primary bg-primary/5"
+                                  : "border-border hover-elevate"
+                              }`}
+                              data-testid={`checkbox-task-${task.id}`}
+                            >
+                              <FormControl>
+                                <Checkbox
+                                  checked={isChecked}
+                                  onCheckedChange={(checked) => {
+                                    const current = field.value || [];
+                                    if (checked) {
+                                      field.onChange([...current, task.label]);
+                                    } else {
+                                      field.onChange(current.filter((v: string) => v !== task.label));
+                                    }
+                                  }}
+                                />
+                              </FormControl>
+                              <span className="text-sm font-medium leading-none">{task.label}</span>
+                            </label>
+                          </FormItem>
+                        );
+                      }}
+                    />
+                  ))}
+                </div>
+                <FormMessage />
 
+                {isBundle && (
+                  <div className="mt-3 flex items-start gap-2 p-3 rounded-md bg-primary/5 border border-primary/20" data-testid="bundle-encouragement">
+                    <Sparkles className="w-4 h-4 text-primary shrink-0 mt-0.5" />
+                    <p className="text-sm text-foreground">
+                      <span className="font-semibold">Task Bundle selected!</span>{" "}
+                      Bundling multiple tasks into one visit saves time and gets more done. We'll coordinate everything with your Student Bee.
+                    </p>
+                  </div>
+                )}
+
+                {!isBundle && selectedTasks.length === 1 && (
+                  <p className="mt-2 text-xs text-muted-foreground" data-testid="bundle-hint">
+                    Select additional tasks to create a Task Bundle and get more done in one visit.
+                  </p>
+                )}
+              </FormItem>
+            )}
+          />
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             <FormField
               control={form.control}
               name="urgency"
@@ -252,21 +299,21 @@ export default function RequestHelpForm() {
                 </FormItem>
               )}
             />
-          </div>
 
-          <FormField
-            control={form.control}
-            name="preferredTimes"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Preferred Days / Times</FormLabel>
-                <FormControl>
-                  <Input placeholder="e.g., Weekday mornings, Saturday afternoons" {...field} data-testid="input-preferred-times" />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+            <FormField
+              control={form.control}
+              name="preferredTimes"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Preferred Days / Times</FormLabel>
+                  <FormControl>
+                    <Input placeholder="e.g., Weekday mornings, Saturday afternoons" {...field} data-testid="input-preferred-times" />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </div>
 
           <FormField
             control={form.control}

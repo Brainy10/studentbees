@@ -144,7 +144,7 @@ function AdminDashboard({
       r.phone.toLowerCase().includes(searchTerm.toLowerCase()) ||
       (r.email && r.email.toLowerCase().includes(searchTerm.toLowerCase()));
     const matchesCity = cityFilter === "all" || r.city.toLowerCase().includes(cityFilter.toLowerCase());
-    const matchesCategory = categoryFilter === "all" || r.taskCategory === categoryFilter;
+    const matchesCategory = categoryFilter === "all" || (r.taskCategories && r.taskCategories.includes(categoryFilter));
     return matchesSearch && matchesCity && matchesCategory;
   });
 
@@ -157,8 +157,8 @@ function AdminDashboard({
     );
   });
 
-  const uniqueCities = [...new Set((helpRequests.data || []).map((r) => r.city))];
-  const uniqueCategories = [...new Set((helpRequests.data || []).map((r) => r.taskCategory))];
+  const uniqueCities = Array.from(new Set((helpRequests.data || []).map((r) => r.city)));
+  const uniqueCategories = Array.from(new Set((helpRequests.data || []).flatMap((r) => r.taskCategories || [])));
 
   return (
     <div className="min-h-screen bg-background" data-testid="admin-dashboard">
@@ -250,7 +250,7 @@ function AdminDashboard({
                       <TableHead>Name</TableHead>
                       <TableHead>Phone</TableHead>
                       <TableHead>City</TableHead>
-                      <TableHead>Category</TableHead>
+                      <TableHead>Tasks</TableHead>
                       <TableHead>Urgency</TableHead>
                       <TableHead>Details</TableHead>
                     </TableRow>
@@ -268,7 +268,11 @@ function AdminDashboard({
                         <TableCell className="text-sm">{r.phone}</TableCell>
                         <TableCell className="text-sm">{r.city}</TableCell>
                         <TableCell>
-                          <Badge variant="secondary" className="text-xs">{r.taskCategory}</Badge>
+                          <div className="flex flex-wrap gap-1">
+                            {(r.taskCategories || []).map((cat) => (
+                              <Badge key={cat} variant="secondary" className="text-xs">{cat}</Badge>
+                            ))}
+                          </div>
                         </TableCell>
                         <TableCell>
                           <Badge
