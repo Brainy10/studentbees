@@ -28,14 +28,14 @@ const services = [
   },
   {
     icon: Package,
-    title: "Moving Small Items",
+    title: "Moving",
     description: "Rearranging furniture, carrying boxes, seasonal storage swaps.",
     accent: "bg-rose-600/10 text-rose-700 dark:text-rose-400",
   },
   {
     icon: HeartHandshake,
     title: "Friendly Visits",
-    description: "Companionship, reading together, walking the dog, or simply chatting over tea.",
+    description: "Companionship visits, walking the dog, or just chatting.",
     accent: "bg-primary/10 text-primary",
   },
 ];
@@ -49,10 +49,10 @@ export default function ServicesSection() {
             Services
           </span>
           <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-bold text-foreground" data-testid="text-services-title">
-            Ways We Can Help
+            What We Offer
           </h2>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-            Everyday tasks handled by someone you can count on.
+            Our Student Bees are ready to assist with a variety of everyday tasks.
           </p>
         </div>
 
@@ -69,7 +69,7 @@ export default function ServicesSection() {
         </div>
 
         <p className="mt-12 text-center text-sm text-muted-foreground max-w-lg mx-auto leading-relaxed" data-testid="text-disclaimer">
-          Student Bees handle everyday household and outdoor tasks — not medical care or heavy construction. Think of us as the helpful neighbor you always wished you had.
+          No medical care. No heavy construction. Student Bees provide non-professional assistance only.
         </p>
       </div>
     </section>

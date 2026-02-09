@@ -85,7 +85,7 @@ export default function Navbar() {
               className="hidden sm:inline-flex"
               data-testid="button-request-help-nav"
             >
-              I Need Help
+              Get Started
             </Button>
             <Button
               size="icon"
@@ -129,7 +129,7 @@ export default function Navbar() {
           ))}
           <div className="pt-2">
             <Button onClick={scrollToContact} className="w-full" data-testid="button-request-help-mobile">
-              I Need Help
+              Get Started
             </Button>
           </div>
         </div>

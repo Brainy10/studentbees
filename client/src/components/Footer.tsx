@@ -17,7 +17,7 @@ export default function Footer() {
               <span className="font-serif text-lg font-bold">Student Bees</span>
             </div>
             <p className="text-secondary-foreground/70 leading-relaxed text-sm">
-              Connecting Santa Barbara's brightest students with the neighbors who need them most.
+              Student Help for Senior Needs. Connecting reliable college students with seniors and families in Santa Barbara.
             </p>
           </div>
 
@@ -28,7 +28,7 @@ export default function Footer() {
                 { label: "How It Works", id: "how-it-works" },
                 { label: "Services", id: "services" },
                 { label: "FAQ", id: "faq" },
-                { label: "Request Help", id: "contact" },
+                { label: "Get Started", id: "contact" },
               ].map((link) => (
                 <li key={link.id}>
                   <button

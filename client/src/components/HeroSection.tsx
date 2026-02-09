@@ -8,8 +8,8 @@ interface HeroSectionProps {
 }
 
 export default function HeroSection({
-  headline = "A Helping Hand from the Student Next Door",
-  subheadline = "Vetted college students helping seniors and families with yardwork, errands, tech, and more \u2014 right here in Santa Barbara.",
+  headline = "Student Help for Senior Needs",
+  subheadline = "Reliable student help for household and outdoor tasks \u2014 for seniors and busy families.",
   audience = "general",
 }: HeroSectionProps) {
   const scrollTo = (id: string) => {
@@ -49,7 +49,7 @@ export default function HeroSection({
               onClick={() => scrollTo("contact")}
               data-testid="button-hero-request-help"
             >
-              Request Help
+              Get Started
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
             <Button

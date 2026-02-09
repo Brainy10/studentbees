@@ -32,10 +32,10 @@ export default function TestimonialsSection() {
             Testimonials
           </span>
           <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-bold text-foreground" data-testid="text-testimonials-title">
-            Trusted by Families Like Yours
+            What People Are Saying
           </h2>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-            Don't take our word for it.
+            Real stories from the people we serve.
           </p>
         </div>
 

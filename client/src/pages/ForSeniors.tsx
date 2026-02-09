@@ -12,8 +12,8 @@ export default function ForSeniors() {
     <div data-testid="page-for-seniors">
       <HeroSection
         audience="seniors"
-        headline="Friendly Help, Right When You Need It"
-        subheadline="Kind, patient college students who show up on time, treat your home with care, and brighten your day. No contracts, no hassle."
+        headline="Trusted Hands You Can Count On"
+        subheadline="Kind, patient college students ready to assist you with everyday tasks around the home. No hassle, no contracts — just friendly, reliable service."
       />
       <HowItWorksSection />
       <ServicesSection />

@@ -45,8 +45,8 @@ const taskCategories = [
   "Light Housekeeping",
   "Tech Help",
   "Errands",
-  "Moving Small Items",
-  "Friendly Check-ins",
+  "Moving",
+  "Friendly Visits",
   "Other",
 ];
 
@@ -119,8 +119,8 @@ export default function RequestHelpForm() {
 
   return (
     <Card className="p-6 sm:p-8" data-testid="form-request-help">
-      <h3 className="text-2xl font-serif font-bold text-foreground mb-2">Request Help</h3>
-      <p className="text-muted-foreground mb-8">Tell us about the help you need and we'll get back to you within 24 hours.</p>
+      <h3 className="text-2xl font-serif font-bold text-foreground mb-2">Request a Service</h3>
+      <p className="text-muted-foreground mb-8">Tell us what you need and we'll get back to you within 24 hours.</p>
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit((data) => mutation.mutate(data))} className="space-y-5">
@@ -137,8 +137,8 @@ export default function RequestHelpForm() {
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent>
-                    <SelectItem value="senior">I'm a senior requesting help for myself</SelectItem>
-                    <SelectItem value="family">I'm booking help for my parent/relative</SelectItem>
+                    <SelectItem value="senior">I'm a senior requesting for myself</SelectItem>
+                    <SelectItem value="family">I'm booking for my parent/relative</SelectItem>
                   </SelectContent>
                 </Select>
                 <FormMessage />
@@ -276,7 +276,7 @@ export default function RequestHelpForm() {
                 <FormLabel>Additional Details</FormLabel>
                 <FormControl>
                   <Textarea
-                    placeholder="Tell us more about what you need help with..."
+                    placeholder="Tell us more about what you need..."
                     className="resize-none min-h-[100px]"
                     {...field}
                     data-testid="input-details"

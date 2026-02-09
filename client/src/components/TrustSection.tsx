@@ -20,7 +20,7 @@ const trustItems = [
   {
     icon: PhoneCall,
     title: "Satisfaction Follow-Up",
-    description: "After every visit, we check in to make sure you're happy with the work. Your feedback shapes our service.",
+    description: "After every visit, we check in to make sure you're happy with the work. Your feedback matters to us.",
   },
 ];
 
@@ -30,13 +30,13 @@ export default function TrustSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-2xl mx-auto mb-16">
           <span className="text-xs font-semibold tracking-widest uppercase text-primary" data-testid="label-trust">
-            Safety First
+            Trust & Safety
           </span>
           <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-bold text-foreground" data-testid="text-trust-title">
-            Your Safety, Our Promise
+            Trust & Safety
           </h2>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-            Every Student Bee is vetted, trained, and held accountable.
+            Your safety and peace of mind are our top priority.
           </p>
         </div>
 

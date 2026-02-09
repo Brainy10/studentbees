@@ -5,18 +5,18 @@ const steps = [
   {
     icon: MessageSquare,
     title: "Tell Us What You Need",
-    description: "Fill out a quick form or call us. Describe the task, your preferred timing, and any special needs.",
+    description: "Fill out a quick form or call us. Describe the task, your preferred timing, and any special requirements.",
     step: "1",
   },
   {
     icon: Users,
-    title: "We Match You with a Bee",
+    title: "We Match You with a Student Bee",
     description: "We pair you with a reliable, vetted college student based on skills, availability, and proximity.",
     step: "2",
   },
   {
     icon: CheckCircle,
-    title: "Get It Done, Worry-Free",
+    title: "Get It Done Safely",
     description: "Your Student Bee arrives on time, completes the job, and we follow up to make sure you're satisfied.",
     step: "3",
   },
@@ -31,10 +31,10 @@ export default function HowItWorksSection() {
             How It Works
           </span>
           <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-bold text-foreground" data-testid="text-how-it-works-title">
-            Three Simple Steps
+            How It Works
           </h2>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-            From your first call to a job well done — here's how it works.
+            Getting started is simple. Three easy steps to reliable assistance.
           </p>
         </div>
 

@@ -12,21 +12,21 @@ export default function ContactSection() {
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <span className="text-xs font-semibold tracking-widest uppercase text-primary" data-testid="label-contact">
-            Get In Touch
+            Get Started
           </span>
           <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-bold text-foreground" data-testid="text-contact-title">
-            Let's Get You Some Help
+            Contact Student Bees
           </h2>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-            Tell us what you need. We'll take it from here.
+            Whether you would like to receive our services or want to become a part of our team, we'd love to hear from you.
           </p>
         </div>
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="grid w-full grid-cols-3 mb-8" data-testid="tabs-contact">
-            <TabsTrigger value="request-help" data-testid="tab-request-help">I Need Help</TabsTrigger>
-            <TabsTrigger value="become-a-bee" id="become-a-bee" data-testid="tab-become-a-bee">Become a Bee</TabsTrigger>
-            <TabsTrigger value="payment" data-testid="tab-payment">Make a Payment</TabsTrigger>
+            <TabsTrigger value="request-help" data-testid="tab-request-help">Request Service</TabsTrigger>
+            <TabsTrigger value="become-a-bee" id="become-a-bee" data-testid="tab-become-a-bee">Join Us</TabsTrigger>
+            <TabsTrigger value="payment" data-testid="tab-payment">Pay</TabsTrigger>
           </TabsList>
 
           <TabsContent value="request-help">

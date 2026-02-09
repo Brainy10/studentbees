@@ -100,10 +100,10 @@ export default function FAQSection({ audience = "general" }: FAQSectionProps) {
             FAQ
           </span>
           <h2 className="mt-3 font-serif text-3xl sm:text-4xl font-bold text-foreground" data-testid="text-faq-title">
-            Common Questions
+            Frequently Asked Questions
           </h2>
           <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-            Everything you need to know before booking.
+            Have questions? We've got answers.
           </p>
         </div>
 
