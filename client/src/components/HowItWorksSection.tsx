@@ -1,0 +1,57 @@
+import { Card } from "@/components/ui/card";
+import { MessageSquare, Users, CheckCircle } from "lucide-react";
+
+const steps = [
+  {
+    icon: MessageSquare,
+    title: "Tell Us What You Need",
+    description: "Fill out a quick form or call us. Describe the task, your preferred timing, and any special requirements.",
+    step: "1",
+  },
+  {
+    icon: Users,
+    title: "We Match You with a Student Bee",
+    description: "We pair you with a reliable, vetted college student based on skills, availability, and proximity.",
+    step: "2",
+  },
+  {
+    icon: CheckCircle,
+    title: "Get It Done Safely",
+    description: "Your Student Bee arrives on time, completes the job, and we follow up to make sure you're satisfied.",
+    step: "3",
+  },
+];
+
+export default function HowItWorksSection() {
+  return (
+    <section id="how-it-works" className="py-20 md:py-28" data-testid="section-how-it-works">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground" data-testid="text-how-it-works-title">
+            How It Works
+          </h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Getting help is simple. Three easy steps to reliable assistance.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {steps.map((step) => (
+            <Card key={step.step} className="relative p-8 text-center" data-testid={`card-step-${step.step}`}>
+              <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-primary-foreground w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">
+                {step.step}
+              </div>
+              <div className="mt-4 mb-6 flex justify-center">
+                <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center">
+                  <step.icon className="w-7 h-7 text-primary" />
+                </div>
+              </div>
+              <h3 className="text-xl font-semibold text-foreground mb-3">{step.title}</h3>
+              <p className="text-muted-foreground leading-relaxed">{step.description}</p>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

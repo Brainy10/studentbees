@@ -1,0 +1,68 @@
+import { Card } from "@/components/ui/card";
+import { Leaf, SprayCanIcon, Smartphone, ShoppingCart, Package, HeartHandshake } from "lucide-react";
+
+const services = [
+  {
+    icon: Leaf,
+    title: "Yardwork",
+    description: "Lawn mowing, raking, weeding, watering, and light garden maintenance.",
+  },
+  {
+    icon: SprayCanIcon,
+    title: "Light Housekeeping",
+    description: "Tidying up, vacuuming, dishes, laundry folding, and organizing.",
+  },
+  {
+    icon: Smartphone,
+    title: "Tech Help",
+    description: "Setting up devices, troubleshooting Wi-Fi, printing, and video calls.",
+  },
+  {
+    icon: ShoppingCart,
+    title: "Errands",
+    description: "Grocery shopping, pharmacy pickups, post office runs, and returns.",
+  },
+  {
+    icon: Package,
+    title: "Moving Small Items",
+    description: "Rearranging furniture, carrying boxes, seasonal storage swaps.",
+  },
+  {
+    icon: HeartHandshake,
+    title: "Friendly Check-ins",
+    description: "Companionship visits, reading together, walking the dog, or just chatting.",
+  },
+];
+
+export default function ServicesSection() {
+  return (
+    <section id="services" className="py-20 md:py-28 bg-muted/40" data-testid="section-services">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center max-w-2xl mx-auto mb-16">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-foreground" data-testid="text-services-title">
+            What We Can Help With
+          </h2>
+          <p className="mt-4 text-lg text-muted-foreground">
+            Our Student Bees are ready to assist with a variety of everyday tasks.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {services.map((service) => (
+            <Card key={service.title} className="p-6 hover-elevate transition-all" data-testid={`card-service-${service.title.toLowerCase().replace(/\s+/g, "-")}`}>
+              <div className="w-12 h-12 rounded-md bg-primary/10 flex items-center justify-center mb-4">
+                <service.icon className="w-6 h-6 text-primary" />
+              </div>
+              <h3 className="text-lg font-semibold text-foreground mb-2">{service.title}</h3>
+              <p className="text-muted-foreground leading-relaxed">{service.description}</p>
+            </Card>
+          ))}
+        </div>
+
+        <p className="mt-10 text-center text-sm text-muted-foreground italic" data-testid="text-disclaimer">
+          No medical care. No heavy construction. Student Bees provide non-professional assistance only.
+        </p>
+      </div>
+    </section>
+  );
+}
