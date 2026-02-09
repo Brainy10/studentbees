@@ -1,0 +1,53 @@
+You are a senior full-stack engineer and product designer. Build a production-quality, mobile-first landing website for a startup called “Student Bees”.
+
+Brand:
+- Name: Student Bees
+- Tagline: “Student Help for Senior Needs”
+- CTA microcopy: “Contact Student Bees”
+
+Goal of site:
+- Convert two audiences:
+  1) Seniors or their adult children who want to request help
+  2) College students who want to become helpers (“Student Bees”)
+
+Tech requirements:
+- Use Next.js (App Router) + TypeScript + Tailwind CSS.
+- Use simple, clean design; accessible, high-contrast, fast loading.
+- No external paid services required.
+- Include a top nav with anchor links and a sticky “Request Help” button.
+- Add SEO basics: title, meta description, OpenGraph, favicon placeholder.
+
+Pages/Sections (single-page landing is fine, with anchors):
+1) Hero section
+   - Headline: “Student Help for Senior Needs”
+   - Subheadline: “Reliable student help for household and outdoor tasks — for seniors and busy families.”
+   - Primary CTA: “Request Help”
+   - Secondary CTA: “Become a Student Bee”
+2) How It Works (3 steps)
+   - “Tell us what you need” → “We match you with a Student Bee” → “Get it done safely”
+3) Services grid (cards)
+   - Examples: Yardwork, Light housekeeping, Tech help, Errands, Moving small items, Check-ins
+   - Add disclaimer text: “No medical care. No heavy construction.”
+4) Trust & Safety section
+   - Bullets: vetting, references, training, satisfaction follow-up
+   - Use phrasing that does NOT claim background checks/insurance unless configured; keep it as “available upon request” placeholders.
+5) Pricing section
+   - Show: “Starting at $X/hr” as placeholder, plus “Transparent quotes”
+6) Testimonials (3 placeholder quotes)
+7) FAQ (at least 6)
+8) Contact / Lead capture forms
+   - Form A: Request Help (name, phone/email, city, task type, notes, preferred time)
+   - Form B: Become a Student Bee (name, school, phone/email, skills, availability)
+   - Forms should validate input client-side and submit to a local API route.
+   - API routes should store submissions in a simple JSON file or SQLite (choose SQLite if easy) with timestamps.
+   - After submission, show a success state and clear next steps.
+
+Extra:
+- Add a “Service Area” component with Santa Barbara as default and easy-to-edit list.
+- Add a footer with social placeholders.
+- Include a simple admin page protected by a basic password stored in env that lists submissions (read-only is fine).
+
+Deliverables:
+- Create the full project with all necessary files.
+- Provide run instructions (npm install, npm run dev).
+- Use clear component structure and comments for where to edit copy.
