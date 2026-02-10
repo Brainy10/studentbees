@@ -4,7 +4,7 @@
 Mobile-first landing website connecting seniors and families with vetted college students for everyday tasks (yardwork, housekeeping, tech help, errands, etc.).
 
 ## Current State
-Fully functional landing site with lead capture, Stripe payments, admin dashboard, and multi-task bundle selection.
+Fully functional landing site with lead capture, Stripe payments, admin dashboard, and multi-task bundle selection. Uses tabbed navigation layout (not scrolling) with 6 section tabs below the hero.
 
 ## Project Architecture
 - **Frontend**: React + Vite + TailwindCSS + shadcn/ui
@@ -25,7 +25,8 @@ Fully functional landing site with lead capture, Stripe payments, admin dashboar
 - `server/storage.ts` - Storage interface and database implementation
 - `server/stripeClient.ts` - Stripe client utilities
 - `server/index.ts` - Server entry with Stripe webhook setup
-- `client/src/App.tsx` - Router and layout
+- `client/src/App.tsx` - Router and layout (SectionTabsProvider wraps Layout)
+- `client/src/components/SectionTabs.tsx` - Tabbed navigation system with 6 tabs (How It Works, What We Offer, Trust & Safety, What People Are Saying, FAQ, Contact) and shared context
 - `client/src/pages/Admin.tsx` - Admin dashboard with session check on load
 - `client/src/components/` - All UI components
 
@@ -33,6 +34,8 @@ Fully functional landing site with lead capture, Stripe payments, admin dashboar
 - Bee-themed warm amber/gold color palette
 - Senior-friendly large typography (font-serif headings)
 - Mobile-first responsive design
+- Tabbed section layout: Hero at top, then sticky tab bar with 6 sections (no long scrolling page)
+- ServiceAreaSection is nested inside the "What We Offer" tab
 
 ## User Preferences
 - Admin page must be password-protected with server-side session verification

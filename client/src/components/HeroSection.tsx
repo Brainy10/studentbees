@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Hexagon } from "lucide-react";
+import { useTabContext } from "./SectionTabs";
 
 interface HeroSectionProps {
   headline?: string;
@@ -12,10 +13,7 @@ export default function HeroSection({
   subheadline = "Reliable student help for household and outdoor tasks \u2014 for seniors and busy families.",
   audience = "general",
 }: HeroSectionProps) {
-  const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  };
+  const { setActiveTab } = useTabContext();
 
   return (
     <section className="relative overflow-hidden" data-testid="section-hero">
@@ -49,7 +47,7 @@ export default function HeroSection({
           <div className="mt-10 flex flex-col sm:flex-row gap-4">
             <Button
               size="lg"
-              onClick={() => scrollTo("contact")}
+              onClick={() => setActiveTab("contact")}
               data-testid="button-hero-request-help"
             >
               Get Started
@@ -58,7 +56,7 @@ export default function HeroSection({
             <Button
               size="lg"
               variant="outline"
-              onClick={() => scrollTo("become-a-bee")}
+              onClick={() => setActiveTab("contact")}
               data-testid="button-hero-become-bee"
             >
               Become a Student Bee
