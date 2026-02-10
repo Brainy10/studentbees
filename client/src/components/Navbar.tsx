@@ -1,20 +1,37 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Hexagon } from "lucide-react";
+import { Menu, X, Hexagon, HelpCircle, Mail } from "lucide-react";
 import { useGetStartedDialog } from "./GetStartedDialog";
+import { useTabContext } from "./SectionTabs";
 
 const routeLinks = [
   { label: "For Seniors", href: "/for-seniors" },
   { label: "For Families", href: "/for-families" },
 ];
 
+const menuSections = [
+  { id: "faq" as const, label: "FAQ", icon: HelpCircle },
+  { id: "contact" as const, label: "Join Us", icon: Mail },
+];
+
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [location] = useLocation();
   const { openDialog } = useGetStartedDialog();
+  const { setActiveTab } = useTabContext();
 
   const isActive = (href: string) => location === href;
+  const isLandingPage = location === "/" || location === "/for-seniors" || location === "/for-families";
+
+  const handleSectionClick = (id: "faq" | "contact") => {
+    setMobileOpen(false);
+    if (!isLandingPage) {
+      window.location.href = `/#${id}`;
+    } else {
+      setActiveTab(id);
+    }
+  };
 
   return (
     <nav className="sticky top-0 z-50 bg-background/95 backdrop-blur-sm border-b" data-testid="navbar">
@@ -49,7 +66,6 @@ export default function Navbar() {
             <Button
               size="icon"
               variant="ghost"
-              className="lg:hidden"
               onClick={() => setMobileOpen(!mobileOpen)}
               data-testid="button-mobile-menu"
               aria-label="Toggle menu"
@@ -61,21 +77,34 @@ export default function Navbar() {
       </div>
 
       <div
-        className={`lg:hidden border-t bg-background overflow-hidden transition-all duration-300 ease-in-out ${mobileOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0 border-t-0"}`}
+        className={`border-t bg-background overflow-hidden transition-all duration-300 ease-in-out ${mobileOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0 border-t-0"}`}
       >
         <div className="px-4 py-4 space-y-1">
-          {routeLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setMobileOpen(false)}
-              className={`block px-3 py-3 text-base font-medium transition-colors rounded-md hover-elevate ${isActive(link.href) ? "text-primary" : "text-muted-foreground"}`}
-              data-testid={`link-mobile-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
+          <div className="lg:hidden">
+            {routeLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileOpen(false)}
+                className={`block px-3 py-3 text-base font-medium transition-colors rounded-md hover-elevate ${isActive(link.href) ? "text-primary" : "text-muted-foreground"}`}
+                data-testid={`link-mobile-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </div>
+          {menuSections.map((section) => (
+            <button
+              key={section.id}
+              onClick={() => handleSectionClick(section.id)}
+              className="flex items-center gap-3 w-full px-3 py-3 text-base font-medium text-muted-foreground transition-colors rounded-md hover-elevate text-left"
+              data-testid={`link-menu-${section.id}`}
             >
-              {link.label}
-            </Link>
+              <section.icon className="w-5 h-5" />
+              {section.label}
+            </button>
           ))}
-          <div className="pt-2">
+          <div className="pt-2 sm:hidden">
             <Button onClick={() => { setMobileOpen(false); openDialog(); }} className="w-full" data-testid="button-get-started-mobile">
               Get Started
             </Button>

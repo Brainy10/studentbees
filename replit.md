@@ -4,7 +4,7 @@
 Mobile-first landing website connecting seniors and families with vetted college students for everyday tasks (yardwork, housekeeping, tech help, errands, etc.).
 
 ## Current State
-Fully functional landing site with lead capture, Stripe payments, admin dashboard, and multi-task bundle selection. Uses tabbed navigation layout (not scrolling) with 7 section tabs above the hero.
+Fully functional landing site with lead capture, Stripe payments, admin dashboard, and multi-task bundle selection. Uses tabbed navigation layout (not scrolling) with 4 main tabs above the hero plus hamburger menu for FAQ and Join Us.
 
 ## Project Architecture
 - **Frontend**: React + Vite + TailwindCSS + shadcn/ui
@@ -26,7 +26,7 @@ Fully functional landing site with lead capture, Stripe payments, admin dashboar
 - `server/stripeClient.ts` - Stripe client utilities
 - `server/index.ts` - Server entry with Stripe webhook setup
 - `client/src/App.tsx` - Router and layout (SectionTabsProvider wraps Layout)
-- `client/src/components/SectionTabs.tsx` - Tabbed navigation system with 7 tabs (How It Works, What We Offer, Trust & Safety, What People Are Saying, FAQ, About, Join Us) and shared context
+- `client/src/components/SectionTabs.tsx` - Tabbed navigation system with 4 main tabs (How It Works, What We Offer, What People Are Saying, About) and shared context; FAQ and Join Us accessible via hamburger menu
 - `client/src/components/GetStartedDialog.tsx` - Dialog with Request Service + Payment forms, opened by "Get Started" buttons
 - `client/src/pages/Admin.tsx` - Admin dashboard with session check on load
 - `client/src/components/` - All UI components
@@ -35,9 +35,10 @@ Fully functional landing site with lead capture, Stripe payments, admin dashboar
 - Bee-themed warm amber/gold color palette
 - Senior-friendly large typography (font-serif headings)
 - Mobile-first responsive design
-- Tabbed section layout: Navbar at top, then sticky tab bar with 7 sections, then hero, then tab content
+- Tabbed section layout: Navbar at top, then sticky tab bar with 4 sections, then hero, then tab content
 - "Get Started" button opens a dialog overlay with Request Service and Payment forms
-- "Join Us" tab (formerly Contact) shows only the Become a Bee form
+- FAQ and Join Us are in the hamburger menu (not tab bar), accessible at all screen sizes
+- How It Works tab includes Trust & Safety content below the 3-step process
 - ServiceAreaSection is nested inside the "What We Offer" tab
 
 ## User Preferences
