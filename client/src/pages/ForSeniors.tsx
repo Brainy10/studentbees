@@ -1,9 +1,10 @@
 import HeroSection from "@/components/HeroSection";
-import SectionTabs from "@/components/SectionTabs";
+import SectionTabs, { TabBar } from "@/components/SectionTabs";
 
 export default function ForSeniors() {
   return (
     <div data-testid="page-for-seniors">
+      <TabBar />
       <HeroSection
         audience="seniors"
         headline="Trusted Hands You Can Count On"

@@ -2,14 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Hexagon } from "lucide-react";
-import { useTabContext, SectionTab } from "./SectionTabs";
-
-const sectionLinks: { label: string; tab: SectionTab }[] = [
-  { label: "How It Works", tab: "how-it-works" },
-  { label: "Services", tab: "services" },
-  { label: "Trust & Safety", tab: "trust" },
-  { label: "FAQ", tab: "faq" },
-];
+import { useGetStartedDialog } from "./GetStartedDialog";
 
 const routeLinks = [
   { label: "For Seniors", href: "/for-seniors" },
@@ -19,28 +12,7 @@ const routeLinks = [
 export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [location] = useLocation();
-
-  const { activeTab, setActiveTab } = useTabContext();
-
-  const isLandingPage = location === "/" || location === "/for-seniors" || location === "/for-families";
-
-  const handleTabClick = (tab: SectionTab) => {
-    setMobileOpen(false);
-    if (isLandingPage) {
-      setActiveTab(tab);
-    } else {
-      window.location.href = `/#${tab}`;
-    }
-  };
-
-  const handleContactClick = () => {
-    setMobileOpen(false);
-    if (isLandingPage) {
-      setActiveTab("contact");
-    } else {
-      window.location.href = "/#contact";
-    }
-  };
+  const { openDialog } = useGetStartedDialog();
 
   const isActive = (href: string) => location === href;
 
@@ -54,18 +26,6 @@ export default function Navbar() {
           </Link>
 
           <div className="hidden lg:flex items-center gap-0.5 flex-wrap">
-            {sectionLinks.map((link) => (
-              <button
-                key={link.tab}
-                onClick={() => handleTabClick(link.tab)}
-                className={`px-3 py-2 text-sm font-medium transition-colors rounded-md hover-elevate ${
-                  activeTab === link.tab ? "text-primary" : "text-muted-foreground"
-                }`}
-                data-testid={`link-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
-              >
-                {link.label}
-              </button>
-            ))}
             {routeLinks.map((link) => (
               <Link
                 key={link.href}
@@ -80,9 +40,9 @@ export default function Navbar() {
 
           <div className="flex items-center gap-2">
             <Button
-              onClick={handleContactClick}
+              onClick={() => openDialog()}
               className="hidden sm:inline-flex"
-              data-testid="button-request-help-nav"
+              data-testid="button-get-started-nav"
             >
               Get Started
             </Button>
@@ -104,18 +64,6 @@ export default function Navbar() {
         className={`lg:hidden border-t bg-background overflow-hidden transition-all duration-300 ease-in-out ${mobileOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0 border-t-0"}`}
       >
         <div className="px-4 py-4 space-y-1">
-          {sectionLinks.map((link) => (
-            <button
-              key={link.tab}
-              onClick={() => handleTabClick(link.tab)}
-              className={`block w-full text-left px-3 py-3 text-base font-medium transition-colors rounded-md hover-elevate ${
-                activeTab === link.tab ? "text-primary" : "text-muted-foreground"
-              }`}
-              data-testid={`link-mobile-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
-            >
-              {link.label}
-            </button>
-          ))}
           {routeLinks.map((link) => (
             <Link
               key={link.href}
@@ -128,7 +76,7 @@ export default function Navbar() {
             </Link>
           ))}
           <div className="pt-2">
-            <Button onClick={handleContactClick} className="w-full" data-testid="button-request-help-mobile">
+            <Button onClick={() => { setMobileOpen(false); openDialog(); }} className="w-full" data-testid="button-get-started-mobile">
               Get Started
             </Button>
           </div>

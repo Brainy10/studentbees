@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { SectionTabsProvider } from "@/components/SectionTabs";
+import { GetStartedProvider } from "@/components/GetStartedDialog";
 import Home from "@/pages/Home";
 import ForSeniors from "@/pages/ForSeniors";
 import ForFamilies from "@/pages/ForFamilies";
@@ -16,9 +17,11 @@ import NotFound from "@/pages/not-found";
 function Layout({ children }: { children: React.ReactNode }) {
   return (
     <SectionTabsProvider>
-      <Navbar />
-      <main>{children}</main>
-      <Footer />
+      <GetStartedProvider>
+        <Navbar />
+        <main>{children}</main>
+        <Footer />
+      </GetStartedProvider>
     </SectionTabsProvider>
   );
 }

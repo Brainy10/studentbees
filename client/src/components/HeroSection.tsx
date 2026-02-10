@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Hexagon } from "lucide-react";
+import { useGetStartedDialog } from "./GetStartedDialog";
 import { useTabContext } from "./SectionTabs";
 
 interface HeroSectionProps {
@@ -13,6 +14,7 @@ export default function HeroSection({
   subheadline = "Reliable student help for household and outdoor tasks \u2014 for seniors and busy families.",
   audience = "general",
 }: HeroSectionProps) {
+  const { openDialog } = useGetStartedDialog();
   const { setActiveTab } = useTabContext();
 
   return (
@@ -47,7 +49,7 @@ export default function HeroSection({
           <div className="mt-10 flex flex-col sm:flex-row gap-4">
             <Button
               size="lg"
-              onClick={() => setActiveTab("contact")}
+              onClick={() => openDialog()}
               data-testid="button-hero-request-help"
             >
               Get Started
