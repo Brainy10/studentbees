@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useCallback, useEffect } from "react";
-import { Lightbulb, Wrench, ShieldCheck, MessageCircle, HelpCircle, Mail } from "lucide-react";
+import { Lightbulb, Wrench, ShieldCheck, MessageCircle, HelpCircle, Mail, Users } from "lucide-react";
 import HowItWorksSection from "./HowItWorksSection";
 import ServicesSection from "./ServicesSection";
 import TrustSection from "./TrustSection";
@@ -7,8 +7,9 @@ import TestimonialsSection from "./TestimonialsSection";
 import FAQSection from "./FAQSection";
 import ContactSection from "./ContactSection";
 import ServiceAreaSection from "./ServiceAreaSection";
+import AboutSection from "./AboutSection";
 
-export type SectionTab = "how-it-works" | "services" | "trust" | "testimonials" | "faq" | "contact";
+export type SectionTab = "how-it-works" | "services" | "trust" | "testimonials" | "faq" | "contact" | "about";
 
 interface TabContextType {
   activeTab: SectionTab;
@@ -30,6 +31,7 @@ const tabs: { id: SectionTab; label: string; icon: typeof Lightbulb }[] = [
   { id: "trust", label: "Trust & Safety", icon: ShieldCheck },
   { id: "testimonials", label: "What People Are Saying", icon: MessageCircle },
   { id: "faq", label: "FAQ", icon: HelpCircle },
+  { id: "about", label: "About", icon: Users },
   { id: "contact", label: "Contact", icon: Mail },
 ];
 
@@ -43,7 +45,7 @@ export function SectionTabsProvider({ children }: { children: React.ReactNode })
 
   useEffect(() => {
     const hash = window.location.hash.replace("#", "") as SectionTab;
-    const validTabs: SectionTab[] = ["how-it-works", "services", "trust", "testimonials", "faq", "contact"];
+    const validTabs: SectionTab[] = ["how-it-works", "services", "trust", "testimonials", "faq", "contact", "about"];
     if (validTabs.includes(hash)) {
       setActiveTab(hash);
     }
@@ -103,6 +105,7 @@ export default function SectionTabs({ audience = "general" }: SectionTabsProps) 
         {activeTab === "trust" && <TrustSection />}
         {activeTab === "testimonials" && <TestimonialsSection />}
         {activeTab === "faq" && <FAQSection audience={audience} />}
+        {activeTab === "about" && <AboutSection />}
         {activeTab === "contact" && <ContactSection />}
       </div>
     </div>
