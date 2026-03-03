@@ -6,9 +6,11 @@ import { seedDatabase } from "./seed";
 import { runMigrations } from "stripe-replit-sync";
 import { getStripeSync } from "./stripeClient";
 import { WebhookHandlers } from "./webhookHandlers";
+import { validateProductionEnv } from "./env";
 
 const app = express();
 const httpServer = createServer(app);
+app.set("trust proxy", 1);
 
 declare module "http" {
   interface IncomingMessage {
@@ -41,19 +43,22 @@ async function initStripe() {
 
     const stripeSync = await getStripeSync();
 
-    const replitDomains = process.env.REPLIT_DOMAINS;
-    if (replitDomains) {
-      const webhookBaseUrl = `https://${replitDomains.split(",")[0]}`;
+    const appUrl =
+      process.env.APP_URL ||
+      (process.env.REPLIT_DOMAINS
+        ? `https://${process.env.REPLIT_DOMAINS.split(",")[0]}`
+        : undefined);
+    if (appUrl) {
       try {
         const { webhook } = await stripeSync.findOrCreateManagedWebhook(
-          `${webhookBaseUrl}/api/stripe/webhook`
+          `${appUrl}/api/stripe/webhook`
         );
         log(`Webhook configured: ${webhook.url}`, "stripe");
       } catch (webhookErr) {
         log("Webhook setup skipped (may not be reachable in dev)", "stripe");
       }
     } else {
-      log("REPLIT_DOMAINS not set, skipping webhook setup", "stripe");
+      log("APP_URL not set, skipping webhook setup", "stripe");
     }
 
     stripeSync
@@ -66,6 +71,7 @@ async function initStripe() {
 }
 
 (async () => {
+  validateProductionEnv();
   await initStripe();
 
   app.post(
@@ -129,9 +135,11 @@ async function initStripe() {
 
   await registerRoutes(httpServer, app);
 
-  seedDatabase().catch((err) => {
-    console.error("Failed to seed database:", err);
-  });
+  if (process.env.SEED_ON_STARTUP === "true") {
+    seedDatabase().catch((err) => {
+      console.error("Failed to seed database:", err);
+    });
+  }
 
   app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
     const status = err.status || err.statusCode || 500;

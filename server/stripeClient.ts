@@ -2,7 +2,19 @@ import Stripe from 'stripe';
 
 let connectionSettings: any;
 
+function getStripeEnvCredentials() {
+  const publishableKey = process.env.STRIPE_PUBLISHABLE_KEY;
+  const secretKey = process.env.STRIPE_SECRET_KEY;
+  if (publishableKey && secretKey) {
+    return { publishableKey, secretKey };
+  }
+  return null;
+}
+
 async function getCredentials() {
+  const envCredentials = getStripeEnvCredentials();
+  if (envCredentials) return envCredentials;
+
   const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
   const xReplitToken = process.env.REPL_IDENTITY
     ? 'repl ' + process.env.REPL_IDENTITY
@@ -10,8 +22,10 @@ async function getCredentials() {
       ? 'depl ' + process.env.WEB_REPL_RENEWAL
       : null;
 
-  if (!xReplitToken) {
-    throw new Error('X_REPLIT_TOKEN not found for repl/depl');
+  if (!hostname || !xReplitToken) {
+    throw new Error(
+      'Stripe credentials are missing. Set STRIPE_SECRET_KEY and STRIPE_PUBLISHABLE_KEY for production, or configure Replit connector env vars.'
+    );
   }
 
   const connectorName = 'stripe';

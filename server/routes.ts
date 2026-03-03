@@ -5,6 +5,8 @@ import { insertHelpRequestSchema, insertStudentApplicationSchema } from "@shared
 import { z } from "zod";
 import session from "express-session";
 import { getUncachableStripeClient, getStripePublishableKey } from "./stripeClient";
+import connectPgSimple from "connect-pg-simple";
+import { pool } from "./db";
 
 declare module "express-session" {
   interface SessionData {
@@ -24,16 +26,31 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+  const isProduction = process.env.NODE_ENV === "production";
+  const sessionSecret =
+    process.env.SESSION_SECRET ||
+    (!isProduction ? "student-bees-dev-session-secret" : undefined);
+  if (!sessionSecret) {
+    throw new Error("SESSION_SECRET must be set in production");
+  }
+
+  const PgStore = connectPgSimple(session);
 
   app.use(
     session({
-      secret: process.env.SESSION_SECRET || "student-bees-session-secret",
+      store: new PgStore({
+        pool,
+        tableName: "user_sessions",
+        createTableIfMissing: true,
+      }),
+      secret: sessionSecret,
       resave: false,
       saveUninitialized: false,
       cookie: {
         maxAge: 24 * 60 * 60 * 1000,
         httpOnly: true,
-        secure: false,
+        secure: isProduction,
+        sameSite: "lax",
       },
     })
   );
